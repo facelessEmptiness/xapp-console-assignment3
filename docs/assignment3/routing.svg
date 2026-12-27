@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="624" viewBox="0 0 960 624" role="img" aria-labelledby="title desc">
+  <title id="title">xApp Security Console route tree</title>
+  <desc id="desc">Login is public. ProtectedRoute restores a saved session before rendering AppLayout. Its outlet hosts the dashboard, event log, settings, profile, error pages, xApp list and xApp details. The detail outlet defaults to Overview. Only Managers and Administrators can open the event log, permissions and authentication attempts.</desc>
+  <style>
+    text { font: 20px Arial, sans-serif; fill: #18334e }
+    .path { font: bold 20px "DejaVu Sans Mono", monospace }
+    .label { font-weight: bold }
+    .note { font-size: 18px }
+    .white { fill: white }
+    .guard { fill: #8a4206; font-weight: bold }
+    .lazy { fill: #006c69 }
+    .branch { fill: none; stroke: #839dae; stroke-width: 2.5; stroke-linejoin: round }
+  </style>
+  <rect width="960" height="624" fill="#fff"/>
+  <rect x="2" y="2" width="956" height="52" rx="8" fill="#15334e"/>
+  <text class="white label" x="21" y="35">createBrowserRouter</text>
+  <circle cx="510" cy="28" r="7" fill="#66e1d1"/>
+  <text class="white note" x="526" y="34">Lazy module</text>
+  <text class="white note" x="666" y="34">M + A = Manager or Administrator</text>
+
+  <path class="branch" d="M24 54V155H52 M24 91H52 M76 180V221H104 M480 246V268H72V555 M480 268V310H521"/>
+  <rect x="52" y="68" width="906" height="46" rx="6" fill="#e6f5f2"/>
+  <circle class="lazy" cx="76" cy="91" r="7"/>
+  <text class="path" x="96" y="98">/login</text>
+  <text x="321" y="98">Public · Suspense · return to saved path and query</text>
+
+  <rect x="52" y="130" width="906" height="50" rx="6" fill="#dce9f4"/>
+  <text class="label" x="72" y="162">ProtectedRoute</text>
+  <text x="263" y="162">No token → /login</text>
+  <text x="486" y="162">Token only → GET /api/auth/me</text>
+  <text class="note" x="810" y="161">All three roles</text>
+
+  <rect x="104" y="196" width="854" height="50" rx="6" fill="#235273"/>
+  <text class="white label" x="124" y="228">AppLayout</text>
+  <text class="white" x="320" y="228">Sidebar + Header</text>
+  <text class="white" x="634" y="228">Suspense → Outlet</text>
+
+  <path class="branch" d="M72 303H106 M72 345H106 M72 387H106 M72 429H106 M72 471H106 M72 513H106 M72 555H106"/>
+  <text class="path" x="119" y="310">/</text>
+  <text x="164" y="310">index → /dashboard</text>
+  <circle class="lazy" cx="106" cy="345" r="7"/>
+  <text class="path" x="119" y="352">/dashboard</text>
+  <circle class="lazy" cx="106" cy="387" r="7"/>
+  <rect x="271" y="371" width="173" height="32" rx="5" fill="#fff0d9"/>
+  <text class="path" x="119" y="394">/events</text>
+  <text class="guard note" x="286" y="393">M + A only</text>
+  <circle class="lazy" cx="106" cy="429" r="7"/>
+  <text class="path" x="119" y="436">/xapps</text>
+  <text x="271" y="436">Filtered list</text>
+  <circle class="lazy" cx="106" cy="471" r="7"/>
+  <text class="path" x="119" y="478">/settings</text>
+  <circle class="lazy" cx="106" cy="513" r="7"/>
+  <text class="path" x="119" y="520">/profile</text>
+  <text class="path" x="119" y="562">/forbidden</text>
+  <text x="271" y="562">403 view</text>
+  <path class="branch" d="M72 555V597H106"/>
+  <text class="path" x="119" y="604">*</text>
+  <text x="271" y="604">404 view</text>
+
+  <rect x="521" y="286" width="437" height="78" rx="7" fill="#e6f5f2"/>
+  <circle class="lazy" cx="545" cy="310" r="7"/>
+  <text class="path" x="562" y="317">/xapps/:id</text>
+  <text x="562" y="346">Details · shared data via Outlet</text>
+  <path class="branch" d="M545 364V534H574 M545 399H574 M545 444H574 M545 489H574"/>
+  <text x="590" y="406">index → overview</text>
+  <circle class="lazy" cx="574" cy="444" r="7"/>
+  <text class="path" x="590" y="451">overview</text>
+  <circle class="lazy" cx="574" cy="489" r="7"/>
+  <text class="path" x="590" y="496">permissions</text>
+  <circle class="lazy" cx="574" cy="534" r="7"/>
+  <text class="path" x="590" y="541">auth-attempts</text>
+  <g fill="#fff0d9">
+    <rect x="818" y="473" width="140" height="32" rx="5"/>
+    <rect x="818" y="518" width="140" height="32" rx="5"/>
+  </g>
+  <text class="guard note" x="834" y="495">M + A only</text>
+  <text class="guard note" x="834" y="540">M + A only</text>
+  <text class="guard note" x="521" y="604">Denied role → /forbidden</text>
+</svg>
